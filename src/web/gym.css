@@ -1,0 +1,64 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.report > .stack { display: grid; gap: 1.5rem; align-content: start; }
+.stack > div { display: grid; gap: .5rem; }
+.frame h3 { font-size: 1.05rem; font-weight: 650; }
+.frame h1 small, .week h2 small { font-weight: 400; }
+.title h1 .tag { vertical-align: middle; }
+
+/* The desk: the search box and its answer on one side, who came on the other. */
+.frame section.desk { grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr); gap: 1.5rem 2rem; max-width: 84rem; }
+.desk-main, .came { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.came .title strong { font-size: 1.5rem; }
+.came .scroll { max-height: calc(100dvh - 12rem); overflow-y: auto; }
+.match { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.25rem; }
+.match small { font-weight: 400; color: var(--ink-soft); }
+
+/* Yes is a page of solid ink, no is a red-edged one: told apart from across the room, and without colour. */
+.answer { display: grid; gap: .5rem; padding: 1.5rem 1.75rem; min-height: 14rem; align-content: center; }
+.answer-who { font-size: 1.5rem; font-weight: 650; line-height: 1.3; }
+.answer-who small { font-weight: 400; font-size: 1.1rem; }
+.answer-word { font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 750; font-stretch: 80%; line-height: 1.05; }
+:root[lang="ur"] .answer-word { line-height: 1.9; font-size: clamp(2rem, 5vw, 3.25rem); }
+.answer-facts { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: 1.35rem; }
+.answer.in { background: var(--ink); color: #fff; }
+.answer.out { border-inline-start: .75rem solid var(--margin); color: #8d1528; }
+.answer.out :is(.answer-who, .answer-facts) { color: var(--ink); }
+.answer-owes { justify-self: start; padding: .25rem .75rem; border-radius: 3px; background: #fdf1d8; color: #6b4700; font-size: 1.15rem; font-weight: 650; }
+
+/* A member's page */
+.note { padding: .6rem .8rem; background: #fdf1d8; border-radius: 3px; font-weight: 550; white-space: pre-line; }
+.visits { margin: 0; padding: 0; list-style: none; columns: 14rem; }
+.visits li { min-height: 2rem; }
+.under { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--ink-soft); font-size: .875rem; }
+.change { display: block; color: var(--ink-soft); line-height: 1.2; }
+.measures { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .75rem; }
+
+/* The timetable */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.week > li { display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.week h2 { font-size: 1rem; padding-bottom: .35rem; border-bottom: 2px solid var(--margin); }
+.week h2 small { display: block; color: var(--ink-soft); font-size: .875rem; }
+.week ul { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.class { display: grid; justify-items: start; gap: .1rem; width: 100%; padding: .6rem .7rem; border-color: var(--rule); font-weight: 400; font-size: .925rem; text-align: start; overflow-wrap: anywhere; }
+.class .num { font-weight: 700; font-size: 1.15rem; }
+.roster { margin: 0; padding: 0; list-style: none; }
+.roster li { display: flex; align-items: center; gap: .5rem; min-height: 3.25rem; border-bottom: 1px solid var(--rule); }
+.roster li > span { flex: 1; min-width: 0; }
+.roster .alert { display: block; color: #8d1528; font-weight: 600; }
+.frame :is(.roster, .actions) [aria-pressed="true"], .roster li [aria-pressed="true"]:is(*, :hover) { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.busy :is(td, thead th + th) { text-align: center; min-width: 4.5rem; }
+.busy tbody th { color: var(--ink); }
+.heat1 { background: #e6ecf5; }
+.heat2 { background: #c3d1e6; }
+.heat3 { background: #9db2d3; }
+.heat4 { background: var(--ink); color: #fff; font-weight: 700; }
+
+@media (max-width: 60rem) {
+  .frame section.desk { grid-template-columns: minmax(0, 1fr); }
+  .answer { min-height: 11rem; }
+  .came .scroll { max-height: none; }
+  .week { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .week .free { display: none; }
+  .week ul { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+}
